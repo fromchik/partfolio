@@ -1,28 +1,68 @@
 import MobileNavigation from '../../components/MobileNavigation';
 import { notFound } from 'next/navigation';
 
+const favicon =
+  '/Aelixa%20-%20Webflow%20Ecommerce%20website%20template_files/69db8ebbbd255b928663ea94_Service%20Icon%2002_khVt.svg';
+
+const metadataByLanguage = {
+  ru: {
+    title: 'fromchik.dev — Full-stack разработка под ключ',
+    description:
+      'Создаю цифровые продукты под ключ: сайты и лендинги, Telegram-боты, админ-панели, автоматизацию и MVP — от идеи до запуска.',
+    locale: 'ru_RU',
+  },
+  ua: {
+    title: 'fromchik.dev — Full-stack розробка під ключ',
+    description:
+      'Створюю цифрові продукти під ключ: сайти й лендинги, Telegram-боти, адмін-панелі, автоматизацію та MVP — від ідеї до запуску.',
+    locale: 'uk_UA',
+  },
+  us: {
+    title: 'fromchik.dev — Full-stack development from idea to launch',
+    description:
+      'I build complete digital products: websites and landing pages, Telegram bots, admin panels, automation, and MVPs — from idea to launch.',
+    locale: 'en_US',
+  },
+};
+
 export async function generateMetadata({ params }) {
   const { lang } = await params;
-  if (!['ru', 'us', 'ua'].includes(lang)) {
+  const pageMetadata = metadataByLanguage[lang];
+
+  if (!pageMetadata) {
     return {};
   }
 
-  if (lang === 'us') {
-    return {
-      title: 'fromchik.dev — Full-stack digital product developer',
-      description: 'Websites, Telegram bots, admin panels, automation, and MVPs for real business needs.',
-    };
-  } else if (lang === 'ua') {
-    return {
-      title: 'fromchik.dev — Full-stack розробник цифрових продуктів',
-      description: 'Сайти, Telegram-боти, адмін-панелі, автоматизація та MVP під реальні завдання бізнесу.',
-    };
-  } else {
-    return {
-      title: 'fromchik.dev — Full-stack разработчик цифровых продуктов',
-      description: 'Сайты, Telegram-боты, админ-панели, автоматизация и MVP под реальные задачи бизнеса.',
-    };
-  }
+  return {
+    metadataBase: new URL('https://fromchik.dev'),
+    title: pageMetadata.title,
+    description: pageMetadata.description,
+    icons: {
+      icon: [{ url: favicon, type: 'image/svg+xml' }],
+      shortcut: favicon,
+    },
+    alternates: {
+      canonical: `/${lang}`,
+      languages: {
+        ru: '/ru',
+        uk: '/ua',
+        en: '/us',
+      },
+    },
+    openGraph: {
+      type: 'website',
+      url: `/${lang}`,
+      siteName: 'fromchik.dev',
+      title: pageMetadata.title,
+      description: pageMetadata.description,
+      locale: pageMetadata.locale,
+    },
+    twitter: {
+      card: 'summary',
+      title: pageMetadata.title,
+      description: pageMetadata.description,
+    },
+  };
 }
 
 export default async function RootLayout({ children, params }) {
